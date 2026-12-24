@@ -1,0 +1,3 @@
+Create a custom connector named Wapliss for this remote MCP server:
+https://wapliss.com/mcp (streamable HTTP, OAuth sign-in).
+Open the sign-in so I can approve it, then list its tools.
