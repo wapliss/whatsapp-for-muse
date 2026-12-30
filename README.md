@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://wapliss.com/en/muse?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-for-muse">Muse guide</a> ·
+  <a href="https://wapliss.com/muse?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-for-muse">Muse guide</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#example-prompts">Prompts</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
@@ -41,7 +41,7 @@
 | Server URL | `https://wapliss.com/mcp` |
 | Transport | Streamable HTTP |
 | Sign-in | OAuth 2.1 with dynamic client registration and PKCE: no keys to copy |
-| Tools | 16: seven read, nine send |
+| Tools | 22: seven read, fifteen send or act on messages |
 
 ## Quick start
 
@@ -100,25 +100,26 @@ This part follows the public documentation for Muse Code; we have not tested it 
 
 More ideas: [whatsapp-ai-prompts](https://github.com/wapliss/whatsapp-ai-prompts).
 
-## What Muse can do (16 tools)
+## What Muse can do (22 tools)
 
 | Area | Tools |
 | --- | --- |
 | Chats and groups | `get_chats`, `get_chat_history`, `get_message`, `get_group` |
 | Latest activity | `get_last_incoming_messages`, `get_last_outgoing_messages` |
 | Send | `send_text_message`, `send_image`, `send_document`, `send_audio`, `send_video`, `send_location`, `send_contact`, `send_poll`, `forward_messages` |
+| Reply and manage | `reply_message`, `send_reaction`, `edit_message`, `delete_message`, `mark_read`, `set_typing` |
 | Account | `get_account_status` |
 
-Voice notes of up to 10 minutes arrive as text and photos get a short description. Daily volume depends on your [plan](https://wapliss.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-for-muse).
+Voice notes of up to 10 minutes arrive as text and photos get a short description. The free plan includes 200 reads per day, 10 full files per week and 100 messages per day to up to 3 contacts. See the [plans](https://wapliss.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-for-muse).
 
 ## Security
 
-- **You approve what is sent.** Sending tools are marked as sensitive. Keep approvals on in Muse's settings.
+- **You approve what is sent.** Tools that send or delete messages are marked as sensitive. Keep approvals on in Muse's settings.
 - **OAuth, not passwords.** Muse never sees your Wapliss password, and this repository contains no credentials.
 - **Encrypted.** WhatsApp session credentials are stored with AES-256-GCM.
 - **Revocable.** Disconnect Muse at any time from your Wapliss dashboard.
 - **No bulk or unsolicited messaging.**
-- Meta does not review custom connectors, so check who runs any connector before you approve it. Ours: [Security and privacy](https://wapliss.com/en/security).
+- Meta does not review custom connectors, so check who runs any connector before you approve it. Ours: [Security and privacy](https://wapliss.com/security).
 
 ## Troubleshooting
 
@@ -128,12 +129,13 @@ Voice notes of up to 10 minutes arrive as text and photos get a short descriptio
 | `account_awaiting_qr` or "no phone linked" | Scan the QR code at [wapliss.com/app/connect](https://wapliss.com/app/connect) |
 | `account_disconnected` | WhatsApp closed the session: scan the QR code again |
 | `chat_not_found` | Use the exact chat name, or the number with country code |
-| `plan_limit` | You reached a free plan limit (3 chats, last 7 days, daily reads) |
+| `plan_limit` | You reached a free plan limit (3 chats, last 30 days, daily reads) |
+| `new_contact_limit` | You messaged too many people who never wrote to your number (30 per hour, 100 per day). Wait the time indicated |
 | Empty tool list | Check the address, `https://wapliss.com/mcp`, and ask Muse to reconnect |
 
 ## FAQ
 
-**Is it free?** Wapliss has a free plan with no credit card: one number, 3 chats and the last 7 days. Muse has its own terms and plans.
+**Is it free?** Wapliss has a free plan with no credit card: one number, 3 chats you choose and the last 30 days. Muse has its own terms and plans.
 
 **Do I need the WhatsApp Business API?** No. It works with the WhatsApp or WhatsApp Business number you already use.
 
